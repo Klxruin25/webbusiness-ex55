@@ -1,0 +1,78 @@
+<html>
+  <head>
+    <title>Quadratic Equation - Trần Khánh Linh</title>
+    <script type="text/javascript">
+      function solve_quadratic() 
+      {        
+        a = frm_equation.txt_a.value * 1;
+        b = frm_equation.txt_b.value * 1;
+        c = frm_equation.txt_c.value * 1;
+
+        delta = b * b - 4 * a * c;
+
+        if (a == 0) 
+        {
+          if (b == 0) td_result.innerText = "No solution!";
+          else td_result.innerText = "x = " + (-c / b);
+        } 
+        else if (delta < 0) 
+        {
+          td_result.innerText = "No real roots!";
+        } 
+        else if (delta == 0) 
+        {
+          x = -b / (2 * a);
+          td_result.innerText = "Double root: x = " + x;
+        } 
+        else 
+        {
+          x1 = (-b - Math.sqrt(delta)) / (2 * a);
+          x2 = (-b + Math.sqrt(delta)) / (2 * a);
+          td_result.innerText = "x1 = " + x1 + " ; x2 = " + x2;
+        }
+      }
+
+      function clear_form() 
+      {
+        frm_equation.txt_a.value = "";
+        frm_equation.txt_b.value = "";
+        frm_equation.txt_c.value = "";
+        td_result.innerText = "";
+        frm_equation.txt_a.focus();
+      }
+    </script>
+  </head>
+
+  <body>
+    <form name="frm_equation">
+        <div align="center" style="background-color: #f0fff0;"><b>The quadratic equation</b></div>
+        <table border="1" width="100%" cellspacing="0" cellpadding="5">
+          <tr>
+            <td>a:</td>
+            <td><input type="text" name="txt_a" /></td>
+          </tr>
+          <tr>
+            <td>b:</td>
+            <td><input type="text" name="txt_b" /></td>
+          </tr>
+          <tr>
+            <td>c:</td>
+            <td><input type="text" name="txt_c" /></td>
+          </tr>
+          <tr>
+            <td>Result:</td>
+            <td id="td_result" style="color: red"></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td colspan="2" >
+              <button type="button" onclick="solve_quadratic()">
+                Find solution
+              </button>
+              <button type="button" onclick="clear_form()">Clear</button>
+            </td>
+          </tr>
+        </table>
+    </form>
+  </body>
+</html>
